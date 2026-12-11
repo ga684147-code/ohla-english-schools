@@ -77,3 +77,20 @@
   .map + :global(.campus-copy) { position: static; padding: 0 8% 7%; }
   .map + :global(.campus-copy) h2 br { display: none; }
 }
+
+@media (max-width: 767px) {
+  :global(.campus-banner):has(.map) {
+    min-height: 0;
+    aspect-ratio: auto;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .map {
+    width: 118%;
+    margin-left: -15%;
+    flex: none;
+  }
+  .map + :global(.campus-copy) {
+    padding-bottom: 8%;
+  }
+}

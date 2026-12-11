@@ -8,7 +8,6 @@ import { routes } from "@/config/routes";
 import s from "./StudentInfo.module.css";
 
 export type StudentCard = { title: string; text: string; icon?: string };
-export const advisorForm = routes.contact + "#contact-form";
 
 export function StudentPage({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <main id="main" className={`${s.page} ${className}`}>{children}<VirtualCampusTab /></main>;
@@ -33,7 +32,7 @@ export function StudentHero({ variant, label, title, text, action, href, seconda
       {text && <p className={s.heroText}>{text}</p>}
       <div className={s.heroActions}>
         <Button href={href}>{action}</Button>
-        {secondary && <Button variant="outline" href={routes.contact}>Talk to our team</Button>}
+        {secondary && <Button variant="outline" href={routes.whatsapp}>Talk to our team</Button>}
       </div>
     </div>
   </section>;
@@ -88,6 +87,6 @@ export function Documents({ photo, alt, label, title, text, items }: {
 export function AdvisorBanner({ title, text }: { title: string; text: string }) {
   return <section className={s.advisor}>
     <div><RevealHeading as="h2">{title}</RevealHeading><p>{text}</p></div>
-    <Button href={advisorForm}>Talk to an advisor <span aria-hidden="true">→</span></Button>
+    <Button href={routes.whatsapp}>Talk to an advisor <span aria-hidden="true">→</span></Button>
   </section>;
 }

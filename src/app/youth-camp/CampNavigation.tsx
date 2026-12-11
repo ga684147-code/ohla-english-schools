@@ -1,3 +1,4 @@
+import { routes } from "@/config/routes";
 import Image from "next/image";
 import Link from "next/link";
 import { iconMenus } from "@/data/menus";
@@ -22,6 +23,6 @@ export function CampContact() {
         <p>Let’s plan your group’s Florida adventure.</p>
         <p>For information and pricing, contact <a href="mailto:camps@ohla.com">camps@ohla.com</a> with your destination, arrival date, group size, number of leaders, and students’ age range. We’ll be happy to create a personalized quote for your group!</p>
       </div>
-      <Button href="mailto:camps@ohla.com" variant="light">Contact camps@ohla.com ↗</Button>
+      <Button href={routes.whatsapp} variant="light">Contact us on WhatsApp</Button>
     </section>;
 }

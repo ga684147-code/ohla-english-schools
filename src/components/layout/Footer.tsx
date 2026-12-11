@@ -5,22 +5,30 @@ import { ArrowUp } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { routes } from "@/config/routes";
 import { navigation } from "@/config/navigation";
-import { programMenu } from "@/data/menus";
+import { programMenu, type MenuLink } from "@/data/menus";
 import styles from "./Footer.module.css";
 const titleCase = (label: string) =>
   label.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
-const footerProgramGroups = programMenu.groups
-  .filter(group => group.href !== routes.gapYear)
-  .map(group => group.href === routes.universityPathway ? {
-    title: "Higher Education",
-    href: routes.higherEducation,
-    links: [
-      { label: "University Pathway", href: routes.universityPathway },
-      ...group.links.filter(link => link.href !== routes.higherEducation),
-      { label: "GAP Year", href: routes.gapYear },
-    ],
-  } : group);
-const categories = navigation.filter((item) => item.panel);
+const categories = navigation.flatMap<MenuLink & { id: string; links: MenuLink[] }>(item => {
+  if (!item.panel) return [];
+  if (item.panel !== "programs") {
+    return [{ id: item.panel, label: item.label, href: item.href, links: item.children ?? [] }];
+  }
+
+  const [english, pathway] = programMenu.groups;
+  return [
+    { id: "programs", label: item.label, href: item.href, links: english.links },
+    {
+      id: "higher-education",
+      label: "Higher Education",
+      href: routes.higherEducation,
+      links: [
+        ...pathway.links.filter(link => link.href !== routes.higherEducation),
+        { label: "GAP Year", href: routes.gapYear },
+      ],
+    },
+  ];
+});
 const moreLinks = [
   { label: "Home", href: routes.home },
   { label: "About us", href: routes.about },
@@ -53,7 +61,7 @@ export function Footer() {
               ))}
             </div>
           </div>
-          <Button href={routes.contact}>Talk to our team</Button>
+          <Button href={routes.whatsapp}>Talk to our team</Button>
         </div>
         <div className={styles.identity}>
           <Link className={styles.logo} href="/" aria-label="OHLA home">
@@ -71,7 +79,6 @@ export function Footer() {
           <div className={styles.contact}>
             <h2>Contact us</h2>
             <a href="tel:+13053794027">+1-305-379-4027</a>
-            <a href="tel:+13053797259">+1-305-379-7259</a>
           </div>
           <div className={styles.address}>
             <h2>Headquarters</h2>
@@ -84,50 +91,19 @@ export function Footer() {
         </div>
         <nav className={styles.sitemap} aria-label="Footer navigation">
           {categories.map((category) => (
-            <section
-              className={
-                category.panel === "programs"
-                  ? styles.programs
-                  : styles.category
-              }
-              key={category.label}
-              aria-labelledby={`footer-${category.panel}`}
-            >
-              <h2 id={`footer-${category.panel}`}>
+            <section key={category.id} aria-labelledby={`footer-${category.id}`}>
+              <h2 className={styles.categoryTitle} id={`footer-${category.id}`}>
                 <Link href={category.href}>{category.label}</Link>
               </h2>
-              {category.panel === "programs" ? (
-                <div className={styles.programGroups}>
-                  {footerProgramGroups.map((group) => (
-                    <div className={styles.programGroup} key={group.href}>
-                      <h3>
-                        <Link href={group.href}>{titleCase(group.title)}</Link>
-                      </h3>
-                      {group.links.length > 0 && (
-                        <ul>
-                          {group.links.map((link) => (
-                            <li key={link.href}>
-                              <Link href={link.href}>{link.label}</Link>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <ul>
-                  {category.children?.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href}>
-                        {category.panel === "campuses"
-                          ? titleCase(link.label)
-                          : link.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <ul>
+                {category.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>
+                      {category.id === "campuses" ? titleCase(link.label) : link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </section>
           ))}
         </nav>

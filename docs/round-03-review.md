@@ -38,11 +38,13 @@ Home, navegação global, General English, Academic English, Semi-Intensive, Hig
 
 ## Verificação
 
-Build de produção aprovado. 25 testes automatizados aprovados, incluindo os cenários da rodada 03 em 390, 768 e 1440 px. O verificador da exportação conferiu 50 páginas e seus links e assets locais.
+Build de produção aprovado. 25 testes automatizados aprovados, incluindo os cenários da rodada 03 em 390, 768 e 1440 px. O verificador da exportação conferiu 48 páginas e seus links e assets locais.
 
 Revisão visual em 390, 768 e 1440 px para o novo banner da Home, o gráfico de níveis, os checks do Intensive e os cards de Virtual Campus. Os rótulos do gráfico podem ser rolados e ampliados no mobile.
 
-A primeira execução detectou um teste antigo que ainda buscava a aba Tampa dentro de Exam Preparation Online. A verificação foi atualizada para confirmar a ausência das referências presenciais.
+Os testes foram atualizados para os destinos vigentes dos CTAs, o redirecionamento de Apply e a presença dos vídeos de depoimentos. A checagem de Exam Preparation Online confirma a ausência das referências presenciais.
+
+As atualizações recentes do protótipo foram preservadas e sincronizadas com a branch: CTAs para WhatsApp, telefone e rodapé, menus e vídeos de depoimentos. Nenhuma dessas decisões recentes foi revertida por esta rodada.
 
 ## Arquivos alterados
 

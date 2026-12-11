@@ -1,8 +1,8 @@
+const whatsappUrl = "https://api.whatsapp.com/send?phone=19549934119";
+
 export const routes = {
   home: "/",
   studyOnline: "/study-online",
-  englishPrograms: "/programs/english",
-  universityPathway: "/programs/university-pathway",
   gapYear: "/programs/gap-year",
   campuses: "/campuses",
   internationalStudents: "/international-students",
@@ -11,9 +11,9 @@ export const routes = {
   about: "/about",
   contact: "/contact",
   levelTest: "/english-level-test",
-  apply: "/contact#contact-form",
+  apply: whatsappUrl,
   privacy: "/privacy-policy",
-  whatsapp: "https://bit.ly/37A5BWq",
+  whatsapp: whatsappUrl,
   generalEnglish: "/programs/english/general",
   academicEnglish: "/programs/english/academic",
   semiIntensive: "/programs/english/semi-intensive",

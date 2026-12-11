@@ -9,7 +9,6 @@
 .actions :global(.button) { width:50%;min-width:0;min-height:clamp(46px,3.28vw,63px);padding:10px 15px;font-size:clamp(13px,1.05vw,20px);text-transform:uppercase;white-space:nowrap; }
 .actions .advisor { border-color:#c2c1c185;color:white; }
 .actions .advisor svg { color:white; }
-.actions .whatsapp { color:#1d2251;background:linear-gradient(90deg,#c0e951,#3ced51); }
 @media(max-width:1100px) and (min-width:761px){
  .copy{width:49%;margin-left:6%;padding-block:70px 50px}
  .copy h2{font-size:32px}

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
 import { RevealHeading } from "@/components/ui/RevealHeading";
 import { routes } from "@/config/routes";
-import { ProgramDates, sessions } from "./ProgramDates";
+import { ProgramDates } from "./ProgramDates";
 import styles from "./GapYear.module.css";
 
 export const metadata: Metadata = {
@@ -17,6 +17,12 @@ const benefits = [
   ["Find the perfect program for you", "Study English at OHLA and earn university credits through our partner colleges."],
   ["Experience US culture and university life", "Live in the US, immerse yourself in American culture, and enjoy a vibrant student lifestyle."],
   ["Gain confidence for your future.", "Develop language, academic, and life skills with personalized support before starting university or your career."],
+];
+
+const programCosts = [
+  { weeks: 10, price: "$13,250" },
+  { weeks: 20, price: "$15,500" },
+  { weeks: 30, price: "$18,500" },
 ];
 
 const colleges = [
@@ -32,7 +38,7 @@ export default function GapYearPage() {
         <Image src="/images/gap-year/hero.webp" alt="" fill sizes="100vw" loading="eager" fetchPriority="high" />
       </picture>
       <RevealHeading as="h1">Gap Year<br />Program</RevealHeading>
-      <Button className={styles.heroConsult} href={routes.contact} variant="outline">Consult now</Button>
+      <Button className={styles.heroConsult} href={routes.whatsapp} variant="outline">Consult now</Button>
     </section>
     <section aria-labelledby="gap-intro">
       <div className={styles.ribbon}>
@@ -44,7 +50,7 @@ export default function GapYearPage() {
         <div>
           <p>The OHLA Gap Year program is a two-stage program that allows students to improve their English while experiencing American university life and earning academic credits along the way.</p>
           <p>Students begin with OHLA’s English as a Second Language (ESL) academic program to develop the language skills, confidence, and study habits needed to succeed in an American classroom.</p>
-          <p>This first stage can be taken in English for 20 or 30 weeks at OHLA schools, depending on the student’s initial level and goals. In Stage 2, students move on to a 16-week university semester at one of our partner institutions — Miami Dade College (MDC) or Hillsborough Community College (HCC) — where they can choose from a wide range of academic options and typically complete 12 university credits.</p>
+          <p>This first stage can be taken in English for 10, 20 or 30 weeks at OHLA schools, depending on the student’s initial level and goals. In Stage 2, students move on to a 16-week university semester at one of our partner institutions — Miami Dade College (MDC) or Hillsborough Community College (HCC) — where they can choose from a wide range of academic options and typically complete 12 university credits.</p>
           <p>It is an ideal “bridge” for students who want to experience American higher education, improve their academic English, and return home (or continue their studies) with real progress and momentum toward earning a degree.</p>
         </div>
       </div>
@@ -66,12 +72,11 @@ export default function GapYearPage() {
       <p>English as a Second Language + university semester</p>
       <div className={styles.costBanner}>
         <table className={styles.prices}>
-          <caption className="sr-only">Total cost by Gap Year session</caption>
-          <thead><tr><th scope="col">Session</th><th scope="col">Integrated Study Program</th><th scope="col">Cost</th></tr></thead>
-          <tbody>{sessions.map(({weeks}, i) => <tr key={i}>
-            <th scope="row"><span>{i + 1}</span></th>
-            <td><strong>{weeks} weeks</strong> of English as a Second Language (ESL) + 16 weeks of college</td>
-            <td><strong>{weeks === 30 ? "$18,500" : "$15,500"}</strong><small>Fees included</small></td>
+          <caption className="sr-only">Total cost by Gap Year program</caption>
+          <thead><tr><th scope="col">Program</th><th scope="col">Cost</th></tr></thead>
+          <tbody>{programCosts.map(({ weeks, price }) => <tr key={weeks}>
+            <th scope="row"><strong>{weeks} weeks ESL</strong> +<br />16 weeks college</th>
+            <td><strong>{price}</strong></td>
           </tr>)}</tbody>
         </table>
       </div>
@@ -81,12 +86,12 @@ export default function GapYearPage() {
       {colleges.map(college => <article key={college.name}>
         <div className={styles.campusPhoto}><Photo name={`gap-year/${college.image}`} sizes="(max-width: 760px) 85vw, 21vw" /></div>
         <h3>{college.name}</h3><p>{college.text}</p>
-        <Button href={routes.contact}>Learn more<span className="sr-only"> about {college.name}</span></Button>
+        <Button href={routes.whatsapp}>Learn more<span className="sr-only"> about {college.name}</span></Button>
       </article>)}
     </section>
     <section className={styles.contact} aria-labelledby="gap-contact">
       <div><RevealHeading as="h2" id="gap-contact">Ready to start?<br />Contact us.</RevealHeading>
-        <Button href={routes.contact} variant="light">Consult now</Button></div>
+        <Button href={routes.whatsapp} variant="light">Consult now</Button></div>
     </section>
     <VirtualCampusTab />
   </main>;

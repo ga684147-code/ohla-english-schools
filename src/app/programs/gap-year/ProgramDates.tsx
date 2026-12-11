@@ -1,43 +1,46 @@
-import Image from "next/image";
+import { BookOpen, CalendarDays, GraduationCap, MapPin } from "lucide-react";
 import { RevealHeading } from "@/components/ui/RevealHeading";
 import styles from "./GapYear.module.css";
 
-export const sessions = [
-  { weeks: 30, start: "January 5, 2026", end: "July 31, 2026", collegeStart: "August 17, 2026", collegeEnd: "December 4, 2026" },
-  { weeks: 20, start: "March 16, 2026", end: "July 31, 2026", collegeStart: "August 17, 2026", collegeEnd: "December 4, 2026" },
-  { weeks: 30, start: "May 25, 2026", end: "December 18, 2026", collegeStart: "January 11, 2027", collegeEnd: "May 7, 2027" },
-  { weeks: 20, start: "August 3, 2026", end: "December 18, 2026", collegeStart: "January 11, 2026", collegeEnd: "May 7, 2027" },
+const englishDates = [
+  { weeks: 10, dates: "May 24 to July 30, 2027" },
+  { weeks: 20, dates: "March 15 to July 30, 2027" },
+  { weeks: 30, dates: "January 4 to July 30, 2027" },
 ];
 
-function DatesTable({ college }: { college: boolean }) {
-  return <div className={college ? styles.collegeDates : styles.englishDates}>
-    <table>
-      <caption className="sr-only">{college ? "University semester" : "English at OHLA"} dates by session</caption>
-      <thead><tr>
-        <th scope="col">Session</th><th scope="col">ESL</th>
-        <th scope="col"><Image src="/images/gap-year/calendar-check.svg" width={29} height={29} alt="" />Start date</th>
-        <th scope="col"><Image src="/images/gap-year/calendar-x.svg" width={29} height={29} alt="" />End date</th>
-      </tr></thead>
-      <tbody>{sessions.map((item, index) => <tr key={item.start}>
-        <th scope="row">{index + 1}</th>
-        <td>{college ? 16 : item.weeks} weeks</td>
-        <td>{college ? item.collegeStart : item.start}</td>
-        <td>{college ? item.collegeEnd : item.end}</td>
-      </tr>)}</tbody>
-    </table>
-  </div>;
-}
+const campuses = [
+  { id: "miami", name: "Miami", heading: "MDC", semester: "August 23 to December 17, 2027" },
+  { id: "tampa", name: "Tampa", heading: "End Date", semester: "August 16 to December 10, 2027" },
+] as const;
 
 export function ProgramDates() {
   return <section className={styles.dates} aria-labelledby="program-dates">
     <RevealHeading as="h2" id="program-dates">Program dates</RevealHeading>
     <fieldset className={styles.picker}>
-      <legend className="sr-only">Choose program stage</legend>
-      <input className={`sr-only ${styles.firstStage}`} type="radio" name="gap-stage" id="gap-esl" defaultChecked />
-      <label htmlFor="gap-esl">Stage 1: English as a Second Language (ESL) at OHLA</label>
-      <input className={`sr-only ${styles.secondStage}`} type="radio" name="gap-stage" id="gap-university" />
-      <label htmlFor="gap-university">Stage 2: University semester</label>
-      <DatesTable college={false} /><DatesTable college />
+      <legend className="sr-only">Choose a campus</legend>
+      {campuses.map(campus => (
+        <div className={styles.campusOption} key={campus.id} data-campus={campus.id}>
+          <input className="sr-only" type="radio" name="gap-campus" id={`gap-${campus.id}`} defaultChecked={campus.id === "miami"} />
+          <label htmlFor={`gap-${campus.id}`}><MapPin size={20} aria-hidden="true" />{campus.name}</label>
+        </div>
+      ))}
+      {campuses.map(campus => (
+        <div className={styles.campusDates} key={campus.id} data-campus={campus.id}>
+          <table>
+            <caption className="sr-only">{campus.name} Gap Year program dates for 2027</caption>
+            <thead><tr>
+              <th scope="col"><span><BookOpen aria-hidden="true" />ESL</span></th>
+              <th scope="col"><span><CalendarDays aria-hidden="true" />OHLA</span></th>
+              <th scope="col"><span><GraduationCap aria-hidden="true" />{campus.heading}</span></th>
+            </tr></thead>
+            <tbody>{englishDates.map(row => <tr key={row.weeks}>
+              <th scope="row">{row.weeks} weeks</th>
+              <td>{row.dates}</td>
+              <td>{campus.semester}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+      ))}
     </fieldset>
   </section>;
 }

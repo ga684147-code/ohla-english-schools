@@ -1,4 +1,6 @@
 import { test, expect } from "@playwright/test";
+
+const whatsappUrl = "https://api.whatsapp.com/send?phone=19549934119";
 import { readdirSync } from "node:fs";
 
 const categories = [
@@ -35,9 +37,9 @@ for (const width of [360, 390, 768, 1024, 1200, 1440]) {
       await expect(button).toBeFocused();
     }
     if (width < 1200) {
-      await header
-        .getByRole("link", { name: "Contact us", exact: true })
-        .click();
+      const contact = header.getByRole("link", { name: "Contact us", exact: true });
+      await expect(contact).toHaveAttribute("href", "/contact/");
+      await contact.click();
       await expect(page).toHaveURL(/\/contact\/$/);
       await expect(
         header.getByRole("button", { name: "Open navigation" }),
@@ -80,8 +82,7 @@ for (const width of [360, 390, 768, 1024, 1200, 1440]) {
         .last(),
     ).toBeVisible();
     const group = page
-      .locator("footer h3")
-      .filter({ hasText: "Higher Education" })
+      .locator("#footer-higher-education")
       .locator("..");
     await expect(group.getByRole("link", { name: "GAP Year" })).toHaveAttribute(
       "href",
@@ -89,7 +90,7 @@ for (const width of [360, 390, 768, 1024, 1200, 1440]) {
     );
     await expect(
       page.locator("footer").getByRole("link", { name: "Apply now" }),
-    ).toHaveAttribute("href", /\/contact\/?#contact-form/);
+    ).toHaveAttribute("href", whatsappUrl);
   });
 }
 
@@ -124,8 +125,8 @@ test("calendar, contact controls, tabs, search and program selectors", async ({
   await page.getByLabel("Select a month").selectOption({ label: "December" });
   await expect(page.locator("#selected-month")).toContainText("December");
   await page.goto("/study-online/");
-  await page.getByRole("main").getByRole("link", { name: "Apply now" }).click();
-  await expect(page).toHaveURL(/\/contact\/?#contact-form$/);
+  await expect(page.getByRole("main").getByRole("link", { name: "Apply now" })).toHaveAttribute("href", whatsappUrl);
+  await page.goto("/contact/");
   const form = page.locator("#contact-form");
   await expect(form.locator('iframe[title="OHLA Connect contact form"]')).toHaveAttribute(
     "src", "https://ohlaconnect.com/webform/33",
@@ -149,14 +150,17 @@ test("calendar, contact controls, tabs, search and program selectors", async ({
   await expect(page.locator("main")).not.toContainText("Boca Raton");
   await expect(page.locator("main").getByRole("table")).toHaveCount(0);
   await page.goto("/programs/gap-year/");
-  await page.locator('label[for="gap-university"]').click();
-  await expect(
-    page.getByRole("table", { name: /University semester dates/ }),
-  ).toBeVisible();
+  const miamiDates = page.getByRole("table", { name: /Miami Gap Year program dates/ });
+  await expect(miamiDates).toContainText("August 23 to December 17, 2027");
+  await page.locator('label[for="gap-tampa"]').click();
+  await expect(page.getByRole("table", { name: /Tampa Gap Year program dates/ })).toContainText(
+    "August 16 to December 10, 2027",
+  );
+  await expect(miamiDates).toBeHidden();
 });
 
 const routes = readdirSync("out", { recursive: true, encoding: "utf8" })
-  .filter((f) => /(^|\/)index\.html$/.test(f) && !/^(404|_not-found)\//.test(f))
+  .filter((f) => /(^|\/)index\.html$/.test(f) && !/^(404|_not-found|apply)\//.test(f))
   .map((f) => "/" + f.replace(/index\.html$/, ""));
 for (const width of [360, 768, 1440]) {
   test(`all exported pages and footers fit ${width}px`, async ({ page }) => {
@@ -211,7 +215,7 @@ test("touch navigation, mobile animations, video controls and review balloons", 
   await programs.tap();
   await expect(programs).toHaveAttribute("aria-expanded", "false");
   await header.getByRole("button", { name: "Close navigation" }).tap();
-  const video = page.locator("main video");
+  const video = page.getByLabel("OHLA Virtual Campus presentation", { exact: true });
   await video.evaluate(async (el: HTMLVideoElement) => {
     el.muted = true;
     await el.play();
@@ -240,11 +244,12 @@ test("touch navigation, mobile animations, video controls and review balloons", 
   await context.close();
 });
 
-test("native selects accept clicks across the field, and the legacy Apply URL opens the form", async ({
+test("native selects accept clicks across the field, and the legacy Apply URL opens WhatsApp", async ({
   page,
 }) => {
+  await page.route(whatsappUrl, route => route.fulfill({ body: "WhatsApp" }));
   await page.goto("/apply/");
-  await expect(page).toHaveURL(/\/contact\/?#contact-form$/);
+  await expect(page).toHaveURL(whatsappUrl);
   await page.goto("/international-students/calendar-2027/");
   const month = page.getByLabel("Select a month");
   await month.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));

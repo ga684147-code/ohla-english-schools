@@ -8,7 +8,6 @@ export const programMenu = {
   groups: [
     {
       title: "English Programs",
-      href: routes.englishPrograms,
       description: "Learn English based on your level and goals.",
       links: [
         { label: "General English", href: routes.generalEnglish },
@@ -19,7 +18,6 @@ export const programMenu = {
     },
     {
       title: "University Pathway",
-      href: routes.universityPathway,
       description: "Your pathway to American universities",
       links: [
         { label: "Higher Education", href: routes.higherEducation },

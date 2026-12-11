@@ -1,5 +1,7 @@
 import { test, expect } from "@playwright/test";
 
+const whatsappUrl = "https://api.whatsapp.com/send?phone=19549934119";
+
 for (const width of [390, 768, 1440]) {
   test(`student services content and CTAs at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
@@ -17,8 +19,6 @@ for (const width of [390, 768, 1440]) {
       await expect.poll(() => photo.evaluate((el) => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    await page.getByRole("link", { name: "Talk to an advisor", exact: false }).click();
-    await expect(page).toHaveURL(/\/contact\/?#contact-form$/);
-    await expect(page.locator("#contact-form")).toBeAttached();
+    await expect(page.getByRole("link", { name: "Talk to an advisor", exact: false })).toHaveAttribute("href", whatsappUrl);
   });
 }

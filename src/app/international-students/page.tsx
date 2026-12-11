@@ -1,5 +1,6 @@
+import { routes } from "@/config/routes";
 import type { Metadata } from "next";
-import { SectionHeading, StudentHero, StudentPage, advisorForm } from "@/components/student-info/StudentSections";
+import { SectionHeading, StudentHero, StudentPage } from "@/components/student-info/StudentSections";
 import s from "@/components/student-info/StudentInfo.module.css";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function InternationalStudents() {
     <StudentHero variant="overview" label="International Students"
       title={<>Everything you need<br />to start your journey<br />in the United States</>}
       text="Studying abroad involves much more than choosing a course. OHLA supports international students from enrollment to arrival and adaptation in the United States, with guidance on F-1 visas, documentation, accommodation, and student support services. OHLA welcomes international students to its English programs and is SEVIS-certified to enroll non-immigrant students."
-      action="Start your application" href={advisorForm} secondary />
+      action="Start your application" href={routes.whatsapp} secondary />
     <section className={s.overview}>
       <SectionHeading label="Your journey with OHLA" text="From preparing documents to arriving in the United States, each step requires attention. That’s why we’ve gathered the main information here for international students who want to study on-site at OHLA.">Easier when you know<br />what comes next</SectionHeading>
       <ol className={s.journey}>{journey.map(([title, text], i) => <li key={title}>

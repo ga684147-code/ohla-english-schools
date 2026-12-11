@@ -19,7 +19,7 @@ export const navigation: NavigationItem[] = [
     children: [
       { label: "Take a Free Test", href: routes.levelTest },
       ...programMenu.groups.flatMap((g) => [
-        { label: g.title, href: g.href },
+        ...(g.href ? [{ label: g.title, href: g.href }] : []),
         ...g.links,
       ]),
     ],

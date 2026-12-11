@@ -2,6 +2,7 @@ import { socials } from "@/data/socials";
 import { RevealHeading } from "@/components/ui/RevealHeading";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Button } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
 import { BlogCTA } from "@/components/blog/BlogCTA";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -80,15 +81,9 @@ export default function ContactPage() {
               />
               +1-305-379-4027
             </a>
-            <a href="tel:+13053797259">
-              <Image
-                src="/images/contact-phone.webp"
-                alt=""
-                width={18}
-                height={19}
-              />
-              +1-305-379-7259
-            </a>
+            <Button href={routes.whatsapp} variant="whatsapp" className={styles.whatsapp}>
+              WhatsApp OHLA
+            </Button>
             <address>
               <Image
                 src="/images/contact-location.webp"
@@ -139,7 +134,7 @@ export default function ContactPage() {
           ))}
         </section>
       </div>
-      <BlogCTA href="#contact-form" />
+      <BlogCTA />
       <a className="virtual-tab" href={routes.studyOnline}>
         Virtual Campus
       </a>

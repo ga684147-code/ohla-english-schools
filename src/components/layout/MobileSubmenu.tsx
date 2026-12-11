@@ -11,8 +11,10 @@ export function MobileSubmenu({ panel, onNavigate }: {
   if (panel === "programs") {
     return <div className={styles.mobileLinks}>
       {programMenu.groups.map(group => (
-        <div className={styles.mobileGroup} key={group.href}>
-          <Link className={styles.groupTitle} href={group.href} onClick={onNavigate}>{group.title}</Link>
+        <div className={styles.mobileGroup} key={group.title}>
+          {group.href ? (
+            <Link className={styles.groupTitle} href={group.href} onClick={onNavigate}>{group.title}</Link>
+          ) : <span className={styles.groupTitle}>{group.title}</span>}
           {group.links.length > 0 && <ul>{group.links.map(link => (
             <li key={link.href}><Link href={link.href} onClick={onNavigate}>{link.label}</Link></li>
           ))}</ul>}

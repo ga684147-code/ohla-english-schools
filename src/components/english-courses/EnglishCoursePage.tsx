@@ -32,11 +32,18 @@ function LevelDetails({ course }: { course: Level }) {
 }
 
 function Learning({ course }: { course: Schedule }) {
-  const cards = [["core-esl","Core ESL"], ["electives","Electives"], ["ohla-life","OHLA L.I.F.E."], [`lessons-${course.lessons}`, `${course.lessons} lessons / week`]];
-  return <section className={s.learning}>
-    <RevealHeading as="h2">{course.learningTitle}</RevealHeading>
-    {course.learningLead && <p><strong>{course.learningLead}</strong></p>}
-    <p>{course.learningText}</p>
+  const semiIntensive = course.image === "semi";
+  const cards = [
+    ["core-esl", "Core ESL"],
+    ...(!semiIntensive ? [["electives", "Electives"]] : []),
+    [`lessons-${course.lessons}`, `${course.lessons} lessons / week`],
+  ];
+  return <section className={s.learning} data-split={semiIntensive}>
+    <div className={s.learningCopy}>
+      <RevealHeading as="h2">{course.learningTitle}</RevealHeading>
+      {course.learningLead && <p><strong>{course.learningLead}</strong></p>}
+      <p>{course.learningText}</p>
+    </div>
     <ol>{cards.map(([image, label]) => <li key={image}>
       <Image src={`/images/english-courses/${image}.webp`} alt="" width={280} height={245} />
       <h3>{label}</h3>
@@ -59,7 +66,7 @@ export function EnglishCoursePage({ course }: { course: EnglishCourse }) {
         <Button href={routes.apply}>Apply Now</Button>
       </div>
     </section>
-    <LevelDiagram intensive={schedule} />
+    <LevelDiagram />
     <section className={s.description} aria-labelledby="course-description">
       <div className={s.descriptionInner}>
         <div className={s.photo}><Photo name={`english-courses/${course.image}-description`} alt={course.about.alt} sizes="(max-width: 760px) 90vw, 40vw" /></div>

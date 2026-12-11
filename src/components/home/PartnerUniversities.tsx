@@ -37,7 +37,7 @@ export function PartnerUniversities() {
           requirements under the conditions established by the program.
         </p>
       </div>
-      <Button href={routes.universityPathway} variant="light">
+      <Button href={routes.higherEducation} variant="light">
         Discover the University Pathway
       </Button>
     </section>

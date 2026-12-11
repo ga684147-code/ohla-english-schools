@@ -86,7 +86,7 @@
   font-size: 16px;
   line-height: 1.8;
 }
-.details a,
+.details a:not(:global(.button)),
 .details address {
   display: flex;
   align-items: center;
@@ -95,11 +95,16 @@
   text-decoration: none;
   font-style: normal;
 }
+.whatsapp {
+  align-self: flex-start;
+  margin-block: 6px;
+  text-transform: uppercase;
+}
 .details img {
   flex: none;
   object-fit: contain;
 }
-.details a:hover {
+.details a:not(:global(.button)):hover {
   text-decoration: underline;
 }
 .follow {

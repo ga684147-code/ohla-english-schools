@@ -211,7 +211,8 @@
     border-left: 3px solid #a12b36;
   }
 
-  .mobileLinks a {
+  .mobileLinks a,
+  .mobileGroup > .groupTitle {
     position: static;
     display: flex;
     align-items: center;

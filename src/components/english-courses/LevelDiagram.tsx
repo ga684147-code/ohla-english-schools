@@ -14,7 +14,7 @@ function DiagramContent() {
   <p className={s.universityNote}>Levels 7–9 required for university</p>
  </div>;
 }
-export function LevelDiagram({ intensive }: { intensive: boolean }) {
+export function LevelDiagram({ intensive = false }: { intensive?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   return <section className={s.diagram} aria-label="English levels and courses">
