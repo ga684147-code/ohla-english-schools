@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { BlogCTA } from "@/components/blog/BlogCTA";
 import { VirtualCampus } from "@/components/home/VirtualCampus";
 import { routes } from "@/config/routes";
-import { CardOrbit } from "@/components/ui/CardOrbit";
+
 import styles from "./Campus.module.css";
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ const benefits = [
   ["classroom", "Students can write responses that can be shared instantly with classmates and teachers, mirroring the traditional classroom environment."],
   ["feedback", "Teachers review and provide immediate feedback, enriching the learning experience."],
   ["groups", "Personalized approach in a small group setting (max 12 students per class)."],
-  ["pathway", "By joining the OHLA Pathway program, students can access over 100 top US universities and colleges."],
+  ["pathway", "By joining the OHLA Online Pathway Program, students can access opportunities at 100+ top universities across the United States, Canada, and Europe."],
 ];
 
 export default function StudyOnlinePage() {
@@ -36,13 +36,14 @@ export default function StudyOnlinePage() {
         </div>
       </section>
       <VirtualCampus videoSrc="/videos/virtual-campus.mp4" showActions={false} />
-      <CardOrbit title="OHLA Virtual Campus is not your average online English course!" titleId="benefits-title"
-        subtitle="See why:" className={styles.benefits} subtitleClassName={styles.intro}>{benefits.map(([icon, text]) => (
-          <li key={icon}>
-            <Image src={`/images/virtual-campus/${icon}.webp`} width={49} height={49} alt="" />
-            <p>{text}</p>
-          </li>
-        ))}</CardOrbit>
+      <section className={styles.benefits} aria-labelledby="benefits-title">
+        <RevealHeading as="h2" id="benefits-title">OHLA Virtual Campus is not your average online English course!</RevealHeading>
+        <p className={styles.intro}>See why:</p>
+        <ul>{benefits.map(([icon, text]) => <li key={icon}>
+          <Image src={`/images/virtual-campus/${icon}.webp`} width={49} height={49} alt="" />
+          <p>{text}</p>
+        </li>)}</ul>
+      </section>
       <BlogCTA />
     </main>
   );

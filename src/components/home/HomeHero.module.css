@@ -53,3 +53,9 @@
   }
   .banner :global(.hero-actions .button:last-child) { width: 74%; }
 }
+.banner .art img { object-fit:cover; }
+.banner .art::after { content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09143fe8 10%,#09143fa0 48%,#09143f22); }
+.banner :global(#hero-title) { overflow:visible;line-height:1.04;padding-bottom:.1em;color:white;background:none;-webkit-text-fill-color:white; }
+.banner :global(.hero-content) > p,.banner :global(.hero-facts) { color:white; }
+@media(max-width:767px){.banner .art img{object-position:60% center}.banner .art::after{background:linear-gradient(0deg,#09143ff5,#09143f88)}}
+@media(max-width:767px){.banner:global(.hero){background:#09143f}}

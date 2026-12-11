@@ -11,7 +11,7 @@ const rates = [[270,315,345], [250,295,325], [270,315,345]];
 
 export function CourseFees({ academic }: { academic: boolean }) {
   const [selected, select] = useState(0);
-  const campuses = ["Miami Brickell", academic ? "Boca Raton Orlando Celebration" : "Boca Raton Celebration Orlando", "Tampa"];
+  const campuses = ["Miami Brickell", academic ? "Orlando Celebration" : "Orlando Celebration", "Tampa"];
   return <section className={s.fees} aria-labelledby="course-fees">
     <RevealHeading as="h2" id="course-fees">{academic ? "Enrollment Fees" : "Tuition Fees"}</RevealHeading>
     <p>Each program has a one-time, non-refundable registration fee of $200.</p>

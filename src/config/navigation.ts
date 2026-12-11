@@ -17,7 +17,7 @@ export const navigation: NavigationItem[] = [
     href: "/#programs",
     panel: "programs",
     children: [
-      { label: "Take a free test", href: routes.levelTest },
+      { label: "Take a Free Test", href: routes.levelTest },
       ...programMenu.groups.flatMap((g) => [
         { label: g.title, href: g.href },
         ...g.links,
@@ -31,19 +31,19 @@ export const navigation: NavigationItem[] = [
     children: campusMenu,
   },
   {
-    label: "Youth camps",
+    label: "Youth Camps",
     href: routes.youthCamp,
     panel: "youth",
     children: iconMenus.youth,
   },
   {
-    label: "Study online",
+    label: "Study Online",
     href: routes.studyOnline,
     panel: "online",
     children: iconMenus.online,
   },
   {
-    label: "Students information",
+    label: "Student Information",
     href: routes.internationalStudents,
     panel: "students",
     children: iconMenus.students,

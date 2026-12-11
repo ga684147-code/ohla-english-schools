@@ -4,9 +4,9 @@ import { readdirSync } from "node:fs";
 const categories = [
   "Programs",
   "Campuses",
-  "Youth camps",
-  "Study online",
-  "Students information",
+  "Youth Camps",
+  "Study Online",
+  "Student Information",
 ];
 for (const width of [360, 390, 768, 1024, 1200, 1440]) {
   test(`menu, campus map and card layout at ${width}px`, async ({ page }) => {
@@ -146,10 +146,8 @@ test("calendar, contact controls, tabs, search and program selectors", async ({
     page.getByRole("tab", { name: "France", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
   await page.goto("/study-online/exam-preparation/");
-  await page.locator("label").filter({ hasText: "Tampa" }).click();
-  await expect(
-    page.getByRole("heading", { name: "Tampa", exact: true }),
-  ).toBeVisible();
+  await expect(page.locator("main")).not.toContainText("Boca Raton");
+  await expect(page.locator("main").getByRole("table")).toHaveCount(0);
   await page.goto("/programs/gap-year/");
   await page.locator('label[for="gap-university"]').click();
   await expect(
@@ -233,7 +231,8 @@ test("touch navigation, mobile animations, video controls and review balloons", 
   await page.goto("/youth-camp/");
   await expect(page.locator("[data-orbit]")).toHaveCount(1);
   await page.goto("/study-online/");
-  await expect(page.locator("[data-orbit]")).toHaveCount(1);
+  await expect(page.locator("[data-orbit]")).toHaveCount(0);
+  await expect(page.locator('section[aria-labelledby="benefits-title"] li')).toHaveCount(5);
   await page.goto("/campuses/miami-brickell/");
   await page.getByRole("link", { name: /^Play / }).first().tap();
   await expect(page.locator('iframe[src*="youtube-nocookie.com/embed/"]')).toHaveCount(1);

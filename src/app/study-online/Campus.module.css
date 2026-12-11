@@ -42,3 +42,8 @@
 .benefits[data-orbit] li p { margin: 0; font-size: clamp(16px, 1.25vw, 21px); }
 
 @media(min-width:1200px){.page :global(section#virtual-campus){margin-inline:auto}.benefits{width:var(--desktop-content-width)}}
+@media(prefers-reduced-motion:no-preference){
+ .benefits li{animation:benefit-float 7s ease-in-out infinite}
+ .benefits li:nth-child(even){animation-delay:-3.5s}
+}
+@keyframes benefit-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}

@@ -8,13 +8,13 @@ export function Hero() {
   return (
     <section className={`hero ${styles.banner}`} aria-labelledby="hero-title">
       <picture className={styles.art}>
-        <source media="(max-width: 767px)" srcSet="/images/home-mobile-photo.webp" />
-        <Image src="/images/hero.webp" alt="OHLA student holding a red notebook by the New York waterfront" fill sizes="100vw" loading="eager" fetchPriority="high" />
+        <source media="(max-width: 767px)" srcSet="/images/campuses/miami-hero.webp" />
+        <Image src="/images/campuses/miami-hero.webp" alt="Brickell architecture and palm trees in Miami, Florida" fill sizes="100vw" loading="eager" fetchPriority="high" />
       </picture>
       <div className="hero-content">
         <RevealHeading as="h1" id="hero-title" className="gradient-text">
           Study English in
-          <br className="desktop-break" /> the United States or virtually with
+          <br className="desktop-break" /> the United States or Virtually with
           OHLA
         </RevealHeading>
         <p>
@@ -30,7 +30,7 @@ export function Hero() {
           </Button>
         </div>
         <ul className="hero-facts">
-          {["Since 1998", "70+ nationalities", "200+ partner universities"].map(
+          {["I-20 Issuing School", "70+ nationalities", "200+ partner universities"].map(
             (fact) => (
               <li key={fact}>
                 <Check size={13} />

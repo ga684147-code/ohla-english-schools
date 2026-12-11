@@ -14,7 +14,7 @@ export default function HigherEducation() {
       <p>Discover OHLA’s academic path and receive guidance to plan your next steps in higher education.</p>
       <Button href="#higher-education">Explore Higher Education</Button>
     </div></section>
-    <section id="higher-education" className={s.section}><div className={s.heading}><p>Higher education</p><RevealHeading as="h2">From English to higher education</RevealHeading></div></section>
+    <section id="higher-education" className={s.section}><div className={s.heading}><p>Higher education</p><RevealHeading as="h2">From English to Global Education</RevealHeading></div></section>
     <section className={s.support}><div>
       <div className={s.photo}><Photo name="pathway/higher-support" alt="OHLA campus reception" /></div>
       <div><p>Your next step</p><RevealHeading as="h2">How OHLA supports your journey</RevealHeading><p>Guidance to turn your goal into a study plan.</p>
@@ -24,7 +24,7 @@ export default function HigherEducation() {
       </div>
     </div></section>
     <section className={s.section}><div className={s.heading}><p>How to get started</p><RevealHeading as="h2">Your path in three steps</RevealHeading></div>
-      <ol className={s.steps}>{[["Choosing a university","Share your academic goals with our team."],["Submit your application","Select the program and submit your documents."],["Plan your university path","Get guidance on the next steps."]].map(([title,text])=><li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
+      <ol className={s.steps}>{[["1. Choose a University","Share your academic goals with our team."],["2. Submit Your Application","Select the program and submit your documents."],["3. Plan Your University Path","Get guidance on the next steps."]].map(([title,text])=><li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ol>
     </section>
     <BlogCTA href={routes.apply} /><VirtualCampusTab />
   </main>;

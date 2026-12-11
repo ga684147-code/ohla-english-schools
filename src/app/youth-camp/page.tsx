@@ -7,6 +7,7 @@ import { Photo } from "@/components/ui/Photo";
 import { routes } from "@/config/routes";
 import { CampContact, CampNavigation } from "./CampNavigation";
 import { CardOrbit } from "@/components/ui/CardOrbit";
+import { Included } from "./Included";
 import styles from "./Overview.module.css";
 
 export const metadata: Metadata = {
@@ -52,6 +53,7 @@ export default function YouthCampPage() {
         </div>
       </div>
     </section>
+    <Included />
     <CampNavigation current={routes.youthCamp} />
     <ul className={styles.facts} aria-label="Camp at a glance">
       {facts.map(([icon, title, ...lines]) => <li key={icon}>

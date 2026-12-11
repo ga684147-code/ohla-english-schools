@@ -31,8 +31,8 @@ const qualifications = [
 ];
 export default function OnlinePathway() {
   return <OnlinePage promo="Contact us for promotional prices.">
-    <OnlineHero program="pathway" title={<>University<br />Pathway Online</>} action="Apply now" href={routes.apply}>
-      <p className={s.pathLead}>Study English online and prepare for an American university</p>
+    <OnlineHero program="pathway" title={<>OHLA Online<br />Pathway Program</>} action="Apply now" href={routes.apply}>
+      <p className={s.pathLead}>By joining the OHLA Online Pathway Program, students can access opportunities at 100+ top universities across the United States, Canada, and Europe.</p>
       <p className={s.pathSub}>Live classes with OHLA teachers</p>
     </OnlineHero>
     <section className={s.pathIntro} aria-label="University Pathway Online program">

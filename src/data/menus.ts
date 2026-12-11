@@ -7,7 +7,7 @@ export const programMenu = {
     "Discover your English level and find the program best suited to your goals.",
   groups: [
     {
-      title: "ENGLISH PROGRAMS",
+      title: "English Programs",
       href: routes.englishPrograms,
       description: "Learn English based on your level and goals.",
       links: [
@@ -18,7 +18,7 @@ export const programMenu = {
       ],
     },
     {
-      title: "UNIVERSITY PATHWAY",
+      title: "University Pathway",
       href: routes.universityPathway,
       description: "Your pathway to American universities",
       links: [
@@ -29,7 +29,7 @@ export const programMenu = {
       ],
     },
     {
-      title: "GAP YEAR",
+      title: "GAP Year",
       href: routes.gapYear,
       description: "Gap year program in the United States",
       links: [],
@@ -38,19 +38,19 @@ export const programMenu = {
 };
 export const campusMenu = [
   {
-    label: "MIAMI BRICKELL",
+    label: "Miami Brickell",
     href: routes.miamiCampus,
     image: "miami",
     position: "60% center",
   },
   {
-    label: "ORLANDO CELEBRATION",
+    label: "Orlando Celebration",
     href: routes.orlandoCampus,
     image: "orlando",
     position: "85% center",
   },
   {
-    label: "TAMPA",
+    label: "Tampa",
     href: routes.tampaCampus,
     image: "tampa",
     position: "100% center",
@@ -70,7 +70,7 @@ export const iconMenus: Record<
       icon: "youth-3",
     },
     {
-      label: "Enrollment process",
+      label: "Enrollment Process",
       href: routes.youthEnrollment,
       icon: "youth-4",
     },
@@ -88,7 +88,7 @@ export const iconMenus: Record<
     },
   ],
   students: [
-    { label: "2027 calendar", href: routes.calendar2027, icon: "students-0" },
+    { label: "2027 Calendar", href: routes.calendar2027, icon: "students-0" },
     {
       label: "Overview",
       href: routes.internationalStudents,
