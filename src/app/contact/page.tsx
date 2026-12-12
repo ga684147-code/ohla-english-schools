@@ -43,7 +43,10 @@ export default function ContactPage() {
     <main id="main" className={styles.page}>
       <div className={styles.heroBackdrop} aria-hidden="true">
         <div className={styles.heroPhoto}>
-          <Photo name="contact-hero" priority />
+          <picture>
+            <source media="(max-width: 1023px)" srcSet="/images/contact-hero-mobile.webp" />
+            <Image src="/images/contact-hero.webp" alt="" fill sizes="100vw" preload />
+          </picture>
         </div>
         <div className={styles.heroShade} />
       </div>

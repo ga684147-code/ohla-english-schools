@@ -432,3 +432,10 @@
     transition: none;
   }
 }
+
+/* The supplied mobile artwork already includes its blue readability gradient. */
+@media (max-width: 1023px) {
+  .heroPhoto { width: 100%; left: 0; height: 100%; }
+  .heroPhoto img { object-fit: cover; object-position: center top; }
+  .heroShade { background: none; }
+}
