@@ -55,7 +55,10 @@ export function EnglishCoursePage({ course }: { course: EnglishCourse }) {
   const schedule = course.kind === "schedule";
   return <main id="main" className={s.page} data-course={course.image}>
     <section className={s.hero}>
-      <Photo name={`english-courses/${course.image}-hero`} priority />
+      {course.image === "general" ? <picture className={s.heroArt}>
+        <source media="(max-width: 1023px)" srcSet="/images/english-courses/general-hero-mobile.webp" />
+        <Image className="photo" src="/images/english-courses/general-hero.webp" alt="" fill sizes="100vw" preload />
+      </picture> : <Photo name={`english-courses/${course.image}-hero`} priority />}
       <div className={s.heroInner}>
         <RevealHeading as="h1">{course.image === "academic"
           ? <>English<br /><span className={s.unbroken}>Pre-Academic</span><br />&amp; Academic</>

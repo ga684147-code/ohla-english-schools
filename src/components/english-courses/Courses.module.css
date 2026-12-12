@@ -102,3 +102,9 @@
 .universityNote{text-align:right;margin:10px 0;font-size:10px}
 .enlarge{overflow-x:auto;display:block}
 .diagramScroll .nativeDiagram{min-width:1100px}
+
+.heroArt { position: absolute; inset: 0; z-index: -2; }
+@media (max-width: 1023px) {
+  .page[data-course="general"] .heroArt img { object-position: center bottom; }
+  .page[data-course="general"] .hero::after { content: none; }
+}
