@@ -2440,3 +2440,10 @@ button {
     margin-inline-start: var(--desktop-gutter);
   }
 }
+
+/* Mobile Pathway artwork includes the blue overlay and outline lettering. */
+@media (max-width: 1023px) {
+  .partner .partner-photo { inset: 0; width: 100%; height: 100%; }
+  .partner .partner-photo img { object-fit: cover; object-position: center bottom; }
+  .partner .partner-shade, .partner .partner-outline { display: none; }
+}
