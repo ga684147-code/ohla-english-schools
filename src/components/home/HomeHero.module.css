@@ -51,11 +51,13 @@
     font-size: 8vw; line-height: .96;
   }
   .banner :global(.hero-content) > p {
-    left: 6.48%; top: max(202px, 47.79vw); width: 88.22%;
+    position: relative; left: auto; top: auto; width: 88.22%;
+    margin: max(202px, 47.79vw) 0 0 6.48%;
     font-size: max(14px, 3.6vw); line-height: 1.44; font-weight: 500;
   }
   .banner :global(.hero-facts) {
-    left: 6.08%; top: max(324px, 73.02vw); width: 60%;
+    position: relative; left: auto; top: auto; width: 60%;
+    margin: clamp(12px, 2.4vw, 20px) 0 0 6.08%;
     font-size: max(11px, 2.9824vw); gap: 2vw 2.5vw; flex-flow: row wrap;
   }
   .banner :global(.hero-facts li) { gap: 1.1vw; }
