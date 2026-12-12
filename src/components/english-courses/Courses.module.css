@@ -107,4 +107,5 @@
 @media (max-width: 1023px) {
   .page:not([data-course="academic"]) .heroArt img { object-position: center bottom; }
   .page[data-course="general"] .hero::after { content: none; }
+  .page[data-course="general"] .heroInner { transform: translateY(-80px); }
 }
