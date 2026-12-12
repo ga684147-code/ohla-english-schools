@@ -9,7 +9,10 @@ import s from "./Westcliff.module.css";
 export const metadata = { title: "Westcliff University at OHLA | OHLA English Schools" };
 export default function Westcliff() {
   return <main id="main" className={s.page}>
-    <section className={s.hero}><Photo name="westcliff/hero" priority /><RevealHeading as="h1">Universidade Westcliff</RevealHeading></section>
+    <section className={s.hero}><picture className={s.heroArt}>
+      <source media="(max-width: 1023px)" srcSet="/images/westcliff/hero-mobile.webp" />
+      <Image className="photo" src="/images/westcliff/hero.webp" alt="" fill sizes="100vw" preload />
+    </picture><RevealHeading as="h1">Universidade Westcliff</RevealHeading></section>
     <section className={s.content}>
       <Image className={s.logo} src="/images/westcliff/logo.webp" width={305} height={90} alt="Westcliff University" />
       <div className={s.intro}><RevealHeading as="h2">Westcliff university at ohla?</RevealHeading><div>

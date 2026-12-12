@@ -105,6 +105,6 @@
 
 .heroArt { position: absolute; inset: 0; z-index: -2; }
 @media (max-width: 1023px) {
-  .page[data-course="general"] .heroArt img { object-position: center bottom; }
+  .page:not([data-course="academic"]) .heroArt img { object-position: center bottom; }
   .page[data-course="general"] .hero::after { content: none; }
 }
