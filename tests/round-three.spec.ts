@@ -7,7 +7,7 @@ for(const width of [390,768,1440]){
   await page.goto("/");
   await expect(page.locator(".hero-facts")).toContainText("I-20 Issuing School");
   await expect(page.locator(".hero-facts")).not.toContainText("Since 1998");
-  await expect(page.locator('main > section').first().locator("img")).toHaveAttribute("src","/images/campuses/miami-hero.webp");
+  await expect(page.locator('main > section').first().locator("img")).toHaveAttribute("src","/images/home/hero-desktop.webp");
   await page.goto("/programs/english/general/");
   await expect(page.getByRole("heading",{name:"English Proficiency Levels",exact:true})).toBeVisible();
   await expect(page.getByText("Intermediate Plus",{exact:true}).first()).toBeVisible();

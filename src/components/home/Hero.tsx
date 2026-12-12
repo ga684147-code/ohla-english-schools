@@ -8,8 +8,8 @@ export function Hero() {
   return (
     <section className={`hero ${styles.banner}`} aria-labelledby="hero-title">
       <picture className={styles.art}>
-        <source media="(max-width: 767px)" srcSet="/images/campuses/miami-hero.webp" />
-        <Image src="/images/campuses/miami-hero.webp" alt="Brickell architecture and palm trees in Miami, Florida" fill sizes="100vw" loading="eager" fetchPriority="high" />
+        <source media="(max-width: 1023px)" srcSet="/images/home/hero-mobile.webp" />
+        <Image src="/images/home/hero-desktop.webp" alt="International students together outside OHLA in Florida" fill sizes="100vw" loading="eager" fetchPriority="high" />
       </picture>
       <div className="hero-content">
         <RevealHeading as="h1" id="hero-title" className="gradient-text">
@@ -24,7 +24,6 @@ export function Hero() {
         </p>
         <div className="hero-actions">
           <Button className={styles.desktopAction} href="#programs">Discover our programs</Button>
-          <Button className={styles.mobileAction} href={routes.campuses}>Explore our Florida campuses</Button>
           <Button href={routes.studyOnline} variant="blue">
             Explore the online campus
           </Button>
