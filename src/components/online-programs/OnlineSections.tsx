@@ -14,12 +14,12 @@ export type Feature = [icon: string, text: string];
 export function OnlinePage({ children, promo, href }: { children: ReactNode; promo?: string; href?: string }) {
   return <main id="main" className={s.page}>
     {children}
-    {promo && <BlogCTA heading={promo} buttonLabel="Inquire now" href={href} />}
+    {promo && <BlogCTA href={href} />}
     <VirtualCampusTab />
   </main>;
 }
 
-export function OnlineHero({ program, title, children, action = "Contact Us", href = routes.contact }: {
+export function OnlineHero({ program, title, children, action = "Contact Us", href = routes.whatsapp }: {
   program: OnlineProgram; title: ReactNode; children?: ReactNode; action?: string; href?: string;
 }) {
   return <section className={s.hero} data-program={program} aria-labelledby="program-title">

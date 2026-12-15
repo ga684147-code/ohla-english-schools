@@ -1,17 +1,16 @@
 import { PartnerOdometer } from "./PartnerOdometer";
 import { RevealHeading } from "@/components/ui/RevealHeading";
 import { Button } from "@/components/ui/Button";
-import { Photo } from "@/components/ui/Photo";
+import Image from "next/image";
 import { routes } from "@/config/routes";
 export function PartnerUniversities() {
   return (
     <section className="partner wide-container" aria-labelledby="partner-title">
       <div className="partner-photo">
-        <Photo
-          name="partner"
-          alt="Students studying together on a university campus"
-          sizes="70vw"
-        />
+        <picture>
+          <source media="(max-width: 1023px)" srcSet="/images/partner-mobile.webp" />
+          <Image className="photo" src="/images/partner.webp" alt="Students studying together on a university campus" fill sizes="(max-width: 1023px) 100vw, 70vw" />
+        </picture>
       </div>
       <div className="partner-shade" />
       <span className="partner-outline" aria-hidden="true">
@@ -27,7 +26,7 @@ export function PartnerUniversities() {
           </span>
         </div>
         <RevealHeading as="h2" id="partner-title">
-          Your English can open the doors to a university in the United States
+          Your English can open the door to universities around the globe.
         </RevealHeading>
         <p>
           OHLA partners with{" "}
@@ -37,7 +36,7 @@ export function PartnerUniversities() {
           requirements under the conditions established by the program.
         </p>
       </div>
-      <Button href={routes.universityPathway} variant="light">
+      <Button href={routes.higherEducation} variant="light">
         Discover the University Pathway
       </Button>
     </section>

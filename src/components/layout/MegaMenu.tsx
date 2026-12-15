@@ -50,9 +50,9 @@ export function MegaMenu({
           {programMenu.groups.map((group) => (
             <div className={styles.programGroup} key={group.title}>
               <h2>
-                <Link href={group.href} onClick={onNavigate}>
-                  {group.title}
-                </Link>
+                {group.href ? (
+                  <Link href={group.href} onClick={onNavigate}>{group.title}</Link>
+                ) : group.title}
               </h2>
               <p>{group.description}</p>
               <ul>

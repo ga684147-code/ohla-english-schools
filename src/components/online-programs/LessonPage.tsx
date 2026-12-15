@@ -30,7 +30,7 @@ export function LessonPage({ program }: { program: keyof typeof courses }) {
         <RevealHeading as="h2" id="lesson-pricing">{course.panelTitle}</RevealHeading>
         <ul>{course.info.map((text,i) => <li key={text}><span><ProgramIcon name={icons[i]} /></span>{text}</li>)}</ul>
       </div>
-      <div className={s.feeBox}>
+      {program === "private" ? <div className={s.feeBox}><h3>Private Lesson Pricing</h3><p>Contact our team for current pricing in USD.</p></div> : <div className={s.feeBox}>
         <table><caption className="sr-only">Registration and platform fees</caption>
           <thead><tr><th>Fees</th><th>Frequency</th><th>Amount</th></tr></thead>
           <tbody><tr><td>Registration fee</td><td>{course.registration}</td><td>R$ 100,00</td></tr>
@@ -40,7 +40,7 @@ export function LessonPage({ program }: { program: keyof typeof courses }) {
           <thead><tr><th>Pricing</th><th>Frequency</th><th>Amount</th></tr></thead>
           <tbody>{course.tiers.map((label,i) => <tr key={label}><td>{label}</td><td>{course.frequency}</td><td>R$ {course.rates[i]}</td></tr>)}</tbody>
         </table>
-      </div>
+      </div>}
     </section>
     <div className={s.inquiry}><ContactForm /></div>
   </OnlinePage>;

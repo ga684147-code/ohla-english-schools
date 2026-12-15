@@ -248,8 +248,8 @@ button {
   color: var(--red);
 }
 .button--whatsapp {
-  background: linear-gradient(90deg, #c8ee53, #36eb39);
-  color: #111b28;
+  background: linear-gradient(90deg, #c0e951, #3ced51);
+  color: #1d2251;
 }
 .button-row {
   display: flex;
@@ -825,6 +825,10 @@ button {
   max-width: 312px;
 }
 .testimonial-copy [role="tab"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
   text-align: left;
   border: 0;
   border-radius: 11px;
@@ -834,6 +838,9 @@ button {
   font-size: clamp(14px, 1.04vw, 20px);
   text-transform: uppercase;
   min-height: 44px;
+}
+.testimonial-copy [role="tab"] svg {
+  flex: none;
 }
 .testimonial-copy [role="tab"]:hover {
   background: #2e336966;
@@ -874,10 +881,9 @@ button {
   width: 100%;
   height: 100%;
   border-radius: 9px;
-  background: #e8e8e8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: #101232;
+  display: block;
+  object-fit: contain;
   animation: fade-in 0.25s ease;
 }
 .country-flag {
@@ -990,7 +996,7 @@ button {
 }
 .contact-cta {
   position: relative;
-  min-height: clamp(390px, 26.84vw, 515px);
+  min-height: clamp(290px, 22vw, 420px);
   background: #1d2251;
   overflow: hidden;
   color: #fff;
@@ -1029,8 +1035,7 @@ button {
   position: relative;
   z-index: 3;
   margin-left: 10.7%;
-  padding-top: 7.7%;
-  padding-bottom: 4.8%;
+  padding-block: clamp(42px, 4.5vw, 86px);
   width: 39%;
 }
 .contact-copy h2 {
@@ -1097,7 +1102,8 @@ button {
   max-width: 22px;
 }
 .footer-top > .button {
-  min-width: clamp(270px, 19.1vw, 367px);
+  min-height: 48px;
+  min-width: clamp(180px, 16vw, 265px);
   text-transform: none;
 }
 .footer-grid {
@@ -2022,7 +2028,7 @@ button {
     min-width: 260px;
   }
   .contact-cta {
-    min-height: 620px;
+    min-height: 0;
   }
   .contact-cta:before {
     width: 100%;
@@ -2046,8 +2052,8 @@ button {
   }
   .contact-copy {
     margin-left: 25px;
-    padding-top: 55px;
-    padding-bottom: 280px;
+    padding-top: 32px;
+    padding-bottom: clamp(142px, 39vw, 210px);
     width: calc(100% - 50px);
   }
   .contact-copy h2 {
@@ -2093,7 +2099,7 @@ button {
     height: 39px;
   }
   .footer-top > .button {
-    min-width: 265px;
+    min-width: min(100%, 205px);
     font-size: 14px;
   }
   .footer-grid {
@@ -2218,13 +2224,6 @@ button {
   }
 }
 
-.country-visual {
-  position: relative;
-  overflow: hidden;
-}
-.country-visual img {
-  object-fit: contain;
-}
 .nationality-flags {
   width: clamp(65px, 5.8vw, 111px);
   height: auto;
@@ -2414,4 +2413,37 @@ button {
     background-image: linear-gradient(90deg, #9b1c20, #ce3035);
     background-clip: text;
   }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --desktop-gutter: 97.66px;
+    --desktop-content-width: calc(100% - 2 * var(--desktop-gutter));
+  }
+
+  .wide-container,
+  .why-ohla,
+  .testimonial-inner,
+  .articles-inner,
+  .footer-inner {
+    width: var(--desktop-content-width);
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  .international {
+    max-width: none;
+  }
+
+  .international-copy,
+  .contact-copy {
+    margin-inline-start: var(--desktop-gutter);
+  }
+}
+
+/* Mobile Pathway artwork includes the blue overlay and outline lettering. */
+@media (max-width: 1023px) {
+  .partner .partner-photo { inset: 0; width: 100%; height: 100%; }
+  .partner .partner-photo img { object-fit: cover; object-position: center bottom; }
+  .partner .partner-shade, .partner .partner-outline { display: none; }
 }

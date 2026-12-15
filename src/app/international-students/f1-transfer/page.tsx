@@ -1,5 +1,6 @@
+import { routes } from "@/config/routes";
 import type { Metadata } from "next";
-import { AdvisorBanner, DarkCards, Documents, SectionHeading, Steps, StudentHero, StudentPage, advisorForm } from "@/components/student-info/StudentSections";
+import { AdvisorBanner, DarkCards, Documents, SectionHeading, Steps, StudentHero, StudentPage } from "@/components/student-info/StudentSections";
 import s from "@/components/student-info/StudentInfo.module.css";
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export default function F1Transfer() {
   return <StudentPage>
     <StudentHero variant="transfer" label="F1 Transfer" title={<>Already studying<br />in the United States?<span className={s.transferLine}>Transfer your F-1 to OHLA.</span></>}
       text={<>Continue your studies at one of OHLA’s locations.<br />Learn how to apply for your transfer.</>}
-      action="Talk to us about transferring →" href={advisorForm} />
+      action="Talk to us about transferring →" href={routes.whatsapp} />
     <section className={s.criteria}>
       <SectionHeading label="F-1 Transfer" text="Check if this is the right path for your application.">Is this transfer for you?</SectionHeading>
       <DarkCards items={criteria} />

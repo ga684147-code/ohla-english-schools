@@ -50,7 +50,7 @@
 }
 .sitemap {
   display: grid;
-  grid-template-columns: 1.8fr 0.9fr 1fr 1fr 1.15fr;
+  grid-template-columns: 1fr 1.15fr 0.9fr 1fr 1fr 1.15fr;
   gap: 30px;
   padding: 42px 0 36px;
   border-bottom: 1px solid var(--footer-rule);
@@ -58,7 +58,7 @@
 .sitemap section {
   min-width: 0;
 }
-.sitemap h2 {
+.categoryTitle {
   font:
     700 14px/1.4 Manrope,
     sans-serif;
@@ -66,7 +66,7 @@
   color: white;
   margin: 0 0 22px;
 }
-.sitemap h2 a {
+.categoryTitle a {
   display: inline-flex;
   padding-bottom: 8px;
   border-bottom: 2px solid #b91e23;
@@ -102,27 +102,6 @@
   outline: 2px solid #8fd6ff;
   outline-offset: 5px;
   border-radius: 2px;
-}
-.programGroups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px 20px;
-}
-.programGroup h3 {
-  font:
-    600 14px/1.4 Manrope,
-    sans-serif;
-  color: #fff;
-  margin: 0 0 12px;
-}
-.programGroup:nth-child(3) {
-  grid-column: 1/-1;
-}
-.programGroup:nth-child(3) h3 {
-  margin-bottom: 0;
-}
-.programGroup ul a {
-  font-size: 13px;
 }
 .bottomLinks {
   display: flex;
@@ -197,16 +176,10 @@
   .sitemap {
     gap: 24px;
   }
-  .sitemap h2 {
+  .categoryTitle {
     font-size: 13px;
   }
   .sitemap li a {
-    font-size: 13px;
-  }
-  .programGroups {
-    gap: 20px 14px;
-  }
-  .programGroup h3 {
     font-size: 13px;
   }
 }
@@ -232,25 +205,10 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 36px;
   }
-  .programs {
-    grid-column: span 2;
-  }
-  .programGroups {
-    gap: 20px 28px;
-  }
-  .programGroup:nth-child(3) {
-    grid-column: 1/-1;
-  }
-  .sitemap h2 {
+  .categoryTitle {
     font-size: 15px;
   }
   .sitemap li a {
-    font-size: 14px;
-  }
-  .programGroup h3 {
-    font-size: 14px;
-  }
-  .programGroup ul a {
     font-size: 14px;
   }
   .bottomLinks nav {
@@ -302,18 +260,10 @@
     gap: 30px 20px;
     padding-block: 32px;
   }
-  .programs {
-    grid-column: 1/-1;
-  }
-  .sitemap h2 {
+  .categoryTitle {
     font-size: 14px;
     margin-bottom: 17px;
   }
-  .programGroups {
-    gap: 20px;
-  }
-  .programGroup h3,
-  .programGroup ul a,
   .sitemap li a {
     font-size: 13px;
   }
@@ -351,3 +301,9 @@
   }
 }
 .footer :global(.footer-inner){padding-bottom:32px}
+
+@media (min-width: 1200px) {
+  .legal {
+    padding-inline: var(--desktop-gutter);
+  }
+}

@@ -39,7 +39,7 @@ export const campuses: Campus[] = [
       ["Interactive Whiteboards", Presentation], ["Westcliff University", Landmark],
     ],
     photoAlt: "Brickell City Centre and the surrounding towers in Miami",
-    videoId: "9fk7pVbeXEw",
+    videoId: "DEDWPuSWtgI",
     inquiry: "Inquire now",
     more: "Check it out",
   },
@@ -74,7 +74,7 @@ export const campuses: Campus[] = [
     introduction: "Our campus is located near downtown Tampa and the international airport. Tampa is the economic hub of West Florida. It is known for its beaches, professional sports teams, and tourist attractions—especially Busch Gardens, where the thrills of an amusement park and the fun of a zoo come together in one place.",
     paragraphs: ["Tampa is known for attractions such as Ybor City, Busch Gardens, Armature Works, the Florida Aquarium, museums, and its many beaches. It is an ideal place to study, live, and work. OHLA partners with the University of South Florida and Hillsborough Community College in the Tampa area."],
     facilities: [
-      ["Reception", BellRing], ["8 Classrooms", BookOpen], ["Interactive Whiteboards", Presentation],
+      ["Reception", BellRing], ["9 Classrooms", BookOpen], ["Interactive Whiteboards", Presentation],
       ["Student Lounge", Sofa], ["Computer Lab", Monitor], ["Free Parking", ParkingSquare],
       ["Free Wi-Fi", Wifi], ["Nearby Restaurants and Cafés", Utensils],
     ],

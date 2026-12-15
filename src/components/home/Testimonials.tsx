@@ -1,10 +1,30 @@
 "use client";
 import { RevealHeading } from "@/components/ui/RevealHeading";
-import { useState } from "react";
-import Image from "next/image";
+import { Play } from "lucide-react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { countries } from "@/data/home";
+const testimonialFiles = {
+  Brazil: "brazil",
+  Colombia: "colombia",
+  France: "france",
+  Russia: "russia",
+  "Saudi Arabia": "saudi-arabia",
+  Spain: "spain",
+} satisfies Record<(typeof countries)[number], string>;
+
 export function Testimonials() {
   const [selected, setSelected] = useState(0);
+  const player = useRef<HTMLVideoElement>(null);
+  const mediaPath = `/videos/testimonials/${testimonialFiles[countries[selected]]}`;
+
+  function playTestimonial(index: number) {
+    flushSync(() => setSelected(index));
+    void player.current?.play().catch(() => {
+      // Native controls remain available if the browser blocks playback.
+    });
+  }
+
   return (
     <section className="testimonials" aria-labelledby="testimonials-title">
       <div className="testimonial-inner">
@@ -24,7 +44,7 @@ export function Testimonials() {
                 aria-controls="country-panel"
                 aria-selected={index === selected}
                 tabIndex={index === selected ? 0 : -1}
-                onClick={() => setSelected(index)}
+                onClick={() => playTestimonial(index)}
                 onKeyDown={(event) => {
                   let next = index;
                   if (event.key === "ArrowDown")
@@ -39,6 +59,7 @@ export function Testimonials() {
                   document.getElementById(`country-${next}`)?.focus();
                 }}
               >
+                <Play size={16} aria-hidden="true" />
                 {country}
               </button>
             ))}
@@ -56,18 +77,17 @@ export function Testimonials() {
             <i />
             <i />
           </div>
-          <div className="country-visual" key={selected}>
-            <Image
-              src={`/images/test-${["brazil", "colombia", "france", "russia", "saudi", "spain"][selected]}.webp`}
-              alt={`${countries[selected]} testimonial media preview`}
-              fill
-              sizes="(max-width:767px) 85vw,40vw"
-            />
-          </div>
-          <span className="sr-only">
-            {countries[selected]} selected. Testimonial media is not provided in
-            this design.
-          </span>
+          <video
+            key={mediaPath}
+            ref={player}
+            className="country-visual"
+            aria-label={`${countries[selected]} student testimonial`}
+            controls
+            playsInline
+            preload="none"
+            poster={`${mediaPath}.webp`}
+            src={`${mediaPath}.mp4`}
+          />
         </div>
       </div>
     </section>

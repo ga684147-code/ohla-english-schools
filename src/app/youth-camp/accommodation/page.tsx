@@ -14,7 +14,7 @@ const lodging: { name: string; qualifier: string; photo: string; features: IconI
     ["meals", "Meals included as per program"], ["laundry", "Laundry facilities"],
     ["walk-to-school", "Walking distance or short ride to school (Miami)"],
   ] },
-  { name: "Discover Camp", qualifier: "2 weeks", photo: "homestay", features: [
+  { name: "Homestay", qualifier: "Miami", photo: "homestay", features: [
     ["host-family", "Live with a local host family"], ["roommates", "Double placement (2 students) with same host family"],
     ["breakfast-dinner", "Breakfast & Dinner with host family"], ["lunch", "Daily lunch stipend of $15"],
     ["local-transport", "Local transportation pass included"], ["immersion", "Cultural immersion & language practice every day"],

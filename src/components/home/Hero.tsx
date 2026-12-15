@@ -8,13 +8,13 @@ export function Hero() {
   return (
     <section className={`hero ${styles.banner}`} aria-labelledby="hero-title">
       <picture className={styles.art}>
-        <source media="(max-width: 767px)" srcSet="/images/home-mobile-photo.webp" />
-        <Image src="/images/hero.webp" alt="OHLA student holding a red notebook by the New York waterfront" fill sizes="100vw" loading="eager" fetchPriority="high" />
+        <source media="(max-width: 1023px)" srcSet="/images/home/hero-mobile.webp" />
+        <Image src="/images/home/hero-desktop.webp" alt="International students together outside OHLA in Florida" fill sizes="100vw" loading="eager" fetchPriority="high" />
       </picture>
       <div className="hero-content">
         <RevealHeading as="h1" id="hero-title" className="gradient-text">
           Study English in
-          <br className="desktop-break" /> the United States or virtually with
+          <br className="desktop-break" /> the United States or Virtually with
           OHLA
         </RevealHeading>
         <p>
@@ -24,13 +24,12 @@ export function Hero() {
         </p>
         <div className="hero-actions">
           <Button className={styles.desktopAction} href="#programs">Discover our programs</Button>
-          <Button className={styles.mobileAction} href={routes.campuses}>Explore our Florida campuses</Button>
           <Button href={routes.studyOnline} variant="blue">
             Explore the online campus
           </Button>
         </div>
         <ul className="hero-facts">
-          {["Since 1998", "70+ nationalities", "200+ partner universities"].map(
+          {["I-20 Issuing School", "70+ nationalities", "200+ partner universities"].map(
             (fact) => (
               <li key={fact}>
                 <Check size={13} />

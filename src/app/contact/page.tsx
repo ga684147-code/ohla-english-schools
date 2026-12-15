@@ -1,6 +1,8 @@
+import { socials } from "@/data/socials";
 import { RevealHeading } from "@/components/ui/RevealHeading";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Button } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
 import { BlogCTA } from "@/components/blog/BlogCTA";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -35,32 +37,16 @@ const campuses = [
       "Our campus is located near downtown Tampa and the international airport. Tampa is the economic hub of western Florida and is known for its beaches, professional sports teams, and tourist attractions, especially Busch Gardens, where you can enjoy the thrill of an amusement park and the fun of a zoo all in one place.",
   },
 ];
-const socials = [
-  ["Facebook", "165-14467", 16, 16, "https://www.facebook.com/ohlaschools"],
-  ["TikTok", "165-14469", 18, 20, "https://www.tiktok.com/@ohlaschools"],
-  ["Instagram", "165-14471", 16, 16, "https://www.instagram.com/ohlaschools/"],
-  [
-    "LinkedIn",
-    "165-14473",
-    19,
-    18,
-    "https://www.linkedin.com/company/10806967",
-  ],
-  ["X", "165-14475", 20, 18, "https://twitter.com/OHLASchools"],
-  [
-    "Flickr",
-    "165-14477",
-    22,
-    10,
-    "https://www.flickr.com/photos/90596775@N02/albums",
-  ],
-] as const;
+
 export default function ContactPage() {
   return (
     <main id="main" className={styles.page}>
       <div className={styles.heroBackdrop} aria-hidden="true">
         <div className={styles.heroPhoto}>
-          <Photo name="contact-hero" priority />
+          <picture>
+            <source media="(max-width: 1023px)" srcSet="/images/contact-hero-mobile.webp" />
+            <Image src="/images/contact-hero.webp" alt="" fill sizes="100vw" preload />
+          </picture>
         </div>
         <div className={styles.heroShade} />
       </div>
@@ -98,15 +84,9 @@ export default function ContactPage() {
               />
               +1-305-379-4027
             </a>
-            <a href="tel:+13053797259">
-              <Image
-                src="/images/contact-phone.webp"
-                alt=""
-                width={18}
-                height={19}
-              />
-              +1-305-379-7259
-            </a>
+            <Button href={routes.whatsapp} variant="whatsapp" className={styles.whatsapp}>
+              WhatsApp OHLA
+            </Button>
             <address>
               <Image
                 src="/images/contact-location.webp"
@@ -157,7 +137,7 @@ export default function ContactPage() {
           ))}
         </section>
       </div>
-      <BlogCTA buttonLabel="Contact us now" href="#contact-form" />
+      <BlogCTA />
       <a className="virtual-tab" href={routes.studyOnline}>
         Virtual Campus
       </a>
