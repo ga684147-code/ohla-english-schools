@@ -75,3 +75,15 @@
   }
   .banner :global(.hero-actions .button:last-child) { background: #0f1653; }
 }
+
+/* Desktop composition from the supplied 1920 × 1004 reference. */
+@media (min-width: 1024px) {
+  .banner :global(#hero-title) {
+    left: 13.81%; top: 24.234%; width: 28.595%; font-size: 3.125vw;
+  }
+  .banner :global(.hero-content) > p {
+    left: 14.019%; top: 43.267%; width: 25.164%; font-size: .9375vw;
+  }
+  .banner :global(.hero-actions) { left: 14.053%; top: 56.055%; }
+  .banner :global(.hero-facts) { left: 14.24%; top: 72.589%; }
+}
