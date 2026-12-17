@@ -4,32 +4,60 @@ import Image from "next/image";
 import { useRef } from "react";
 import s from "./Courses.module.css";
 
-const alternative = "Levels 1–4: General English, Basic 1 through Intermediate 2. Levels 5–6: Pre-Academic, Intermediate Plus and Advanced 1. Levels 7–9: Academic English, Advanced 2 through Elite Plus, required for university.";
-const bands = ["Basic 1", "Basic 2", "Intermediate 1", "Intermediate 2", "Intermediate Plus", "Advanced 1", "Advanced 2", "Elite", "Elite Plus"];
+const tracks = [
+  { name: "General English", levels: [
+    ["1–2", "Basic 1", "A1"], ["3–4", "Basic 2", "A2"],
+    ["5–6", "Intermediate 1", "B1"], ["7–8", "Intermediate 2", "B1+"],
+  ] },
+  { name: "Pre Academic", levels: [
+    ["9–10", "Intermediate Plus", "B2"], ["11–12", "Advanced 1", "C1"],
+  ] },
+  { name: "Academic English", entrance: true, levels: [
+    ["13–15", "Advanced 2", "C1+"], ["16–18", "Elite", "C2"],
+  ] },
+];
+const levels = tracks.flatMap(track => track.levels);
+
 function DiagramContent() {
- return <div className={s.nativeDiagram} role="img" aria-label={alternative}>
-  <div className={s.levelRow}><b>English Levels</b><div>{bands.map((band,i)=><span key={band} className={s.levelArc}>{i+1}</span>)}</div></div>
-  <div className={s.levelRow}><b>English Bands</b><div>{bands.map(band=><span className={s.bandLabel} key={band}>{band}</span>)}</div></div>
-  <div className={s.levelRow}><b>Courses Available</b><div className={s.courseBands}><span>General English</span><span>Pre Academic</span><span>Academic English</span></div></div>
-  <p className={s.universityNote}>Levels 7–9 required for university</p>
- </div>;
+  return <div className={s.chart}>
+    <table className={s.matrix} aria-label="Online levels, OHLA bands, CEFR and program tracks">
+      <thead>
+        <tr><td colSpan={7} /><th colSpan={2} className={s.entrance}>University entrance levels</th></tr>
+        <tr><th scope="row">Online</th>{levels.map(([range]) =>
+          <th scope="col" key={range}><span className={s.arc}>{range}</span></th>)}</tr>
+      </thead>
+      <tbody>
+        {["OHLA", "CEFR"].map((label, i) => <tr key={label}><th scope="row">{label}</th>
+          {levels.map(level => <td key={level[0]}>{level[i + 1]}</td>)}</tr>)}
+        <tr className={s.trackRow}><th scope="row">Program tracks</th>
+          {tracks.map(track => <td colSpan={track.levels.length} key={track.name}>{track.name}</td>)}</tr>
+      </tbody>
+    </table>
+    <div className={s.mobileTracks}>{tracks.map(track =>
+      <table key={track.name}>
+        <caption>{track.name}{track.entrance && <small>University entrance levels</small>}</caption>
+        <thead><tr>{["Online", "OHLA", "CEFR"].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+        <tbody>{track.levels.map(([range, band, cefr]) =>
+          <tr key={range}><th scope="row">{range}</th><td>{band}</td><td>{cefr}</td></tr>)}</tbody>
+      </table>)}</div>
+  </div>;
 }
+
 export function LevelDiagram({ intensive = false }: { intensive?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null);
-
   return <section className={s.diagram} aria-label="English levels and courses">
     {!intensive && <h2 className={s.proficiencyHeading}>English Proficiency Levels</h2>}
-    <button type="button" className={s.enlarge} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
-      <span><Image src="/images/english-courses/zoom.svg" width={32} height={32} alt="" />Click the diagram to enlarge.</span>
+    <div className={s.preview}>
+      <button type="button" className={s.enlarge} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
+        <Image src="/images/english-courses/zoom.svg" width={24} height={24} alt="" />Click the diagram to enlarge.
+      </button>
       <DiagramContent />
-    </button>
+    </div>
     <dialog ref={dialog} className={s.dialog} aria-label="English levels and courses" onClick={event => {
       if (event.currentTarget === event.target) dialog.current?.close();
     }}>
       <div><button type="button" onClick={() => dialog.current?.close()}>Close</button>
-        <div className={s.diagramScroll} tabIndex={0} role="region" aria-label="Enlarged English levels diagram">
-          <DiagramContent />
-        </div>
+        <DiagramContent />
       </div>
     </dialog>
   </section>;

@@ -16,7 +16,7 @@ for (const width of [390, 1440]) {
       await page.keyboard.press("Escape");
       await expect(zoom).toBeFocused();
       if (course === "general" || course === "academic") {
-        const table = main.getByRole("table");
+        const table = main.getByRole("table", { name: /Weekly fees/i });
         await expect(table).toContainText("$270");
         await main.locator("fieldset label").nth(1).click();
         await expect(table).toContainText("$250");
