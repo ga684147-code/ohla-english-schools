@@ -24,7 +24,7 @@ export function CampusFees() {
       <h3>{campus.name}</h3>
       <div className={s.tableScroll} role="region" aria-label="Campus fees" tabIndex={0}>
         <table><caption className="sr-only">Exam preparation fees for {campus.name}</caption>
-          <thead><tr>{["Program","Classes per week","Weekly tuition","Technology fee","Visa type"].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
+          <thead><tr>{["Program","Lessons per week","Weekly tuition","Technology fee","Visa type"].map(h => <th key={h} scope="col">{h}</th>)}</tr></thead>
           <tbody>{campus.rates.map((rate,i) => <tr key={i}><td>TOEFL/IELTS</td><td>{i ? 10 : 5}</td><td>R${rate}</td><td>$10 per week</td><td>ESTA or B1-B2</td></tr>)}</tbody>
         </table>
       </div>

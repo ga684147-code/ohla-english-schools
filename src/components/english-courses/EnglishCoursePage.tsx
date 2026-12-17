@@ -25,7 +25,7 @@ function LevelDetails({ course }: { course: Level }) {
     {course.image === "academic" && electives}
     <div>
       <Checks title="Duration" items={["Each level lasts 10 weeks.", "Students may enroll for a minimum of 2 weeks.", "Students may take as long as they need to complete the program."]} />
-      <Checks title="Intensity" items={["20 classes per week", "25 classes per week", "30 classes per week"]} />
+      <Checks title="Intensity" items={["20 lessons per week", "25 lessons per week", "30 lessons per week"]} />
     </div>
     {course.image === "general" && electives}
   </div>;
