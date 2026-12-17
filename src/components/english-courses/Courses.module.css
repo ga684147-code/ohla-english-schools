@@ -118,8 +118,12 @@
 }
 
 @media (max-width: 800px) {
-  .learning[data-split="false"] ol { grid-template-columns: 1fr; gap: 32px; }
-  .learning[data-split="false"] li { display: flex; align-items: center; gap: 16px; text-align: left; }
-  .learning[data-split="false"] li img { width: 30%; }
-  .learning[data-split="false"] li + li::before { display: block; left: 50%; top: -17px; }
+  .learning ol { grid-template-columns: 1fr; gap: 32px; }
+  .learning li { display: flex; align-items: center; gap: 16px; text-align: left; }
+  .learning li img { width: 30%; }
+  .learning li + li::before { display: block; left: 50%; top: -17px; }
+}
+
+@media (min-width: 801px) {
+  .learning[data-split="true"] ol { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 75%; margin-inline: auto; }
 }

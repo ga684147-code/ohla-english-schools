@@ -37,7 +37,7 @@ function Learning({ course }: { course: Schedule }) {
     ["core-esl", "Core ESL"],
     ...(!semiIntensive ? [["electives", "Electives"]] : []),
     [`lessons-${course.lessons}`, `${course.lessons} lessons / week`],
-    ...(!semiIntensive ? [["calendar-ten-weeks", "10 Weeks per Level"]] : []),
+    ["calendar-ten-weeks", "10 Weeks per Level"],
   ];
   return <section className={s.learning} data-split={semiIntensive}>
     <div className={s.learningCopy}>
