@@ -5,11 +5,10 @@ import { RevealHeading } from "@/components/ui/RevealHeading";
 import { CampDetail } from "../CampDetails";
 import s from "../Details.module.css";
 
-const intro = "Six simple steps to start your OHLA adventure.";
+const intro = "Five simple steps to start your OHLA adventure.";
 export const metadata: Metadata = { title: "Enrollment Process | OHLA Youth Camp", description: intro };
 const steps = [
   ["Confirm program", "Confirm the destination and dates."],
-  ["Send participant list", "Send a list of participants and group leader(s). We will provide an Excel template."],
   ["Initial deposit", "$400 per participant is due at least 90 days before arrival to confirm the program."],
   ["Application package", "We will provide the application package once the deposit has been received."],
   ["Final payment", "Due 45 days prior to arrival."],

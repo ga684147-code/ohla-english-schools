@@ -53,8 +53,8 @@ export default function YouthCampPage() {
         </div>
       </div>
     </section>
-    <Included />
     <CampNavigation current={routes.youthCamp} />
+    <Included />
     <ul className={styles.facts} aria-label="Camp at a glance">
       {facts.map(([icon, title, ...lines]) => <li key={icon}>
         <CampIcon name={icon} size={44} />

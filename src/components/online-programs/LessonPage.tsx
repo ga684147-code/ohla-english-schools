@@ -1,3 +1,5 @@
+import { routes } from "@/config/routes";
+import { Button } from "@/components/ui/Button";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { RevealHeading } from "@/components/ui/RevealHeading";
 import { OnlineHero, OnlinePage, ProgramIcon } from "./OnlineSections";
@@ -23,14 +25,19 @@ const icons = ["course-calendar", "course-clock", "course-fee"];
 
 export function LessonPage({ program }: { program: keyof typeof courses }) {
   const course = courses[program];
-  return <OnlinePage promo="Contact us for promotional pricing." href="#contact-form">
-    <OnlineHero program={program} title={course.title} href="#contact-form" />
+  const contactHref = program === "private" ? routes.contact : "#contact-form";
+  return <OnlinePage promo="Contact us for promotional pricing." href={contactHref}>
+    <OnlineHero program={program} title={course.title} href={contactHref} />
     <section className={s.lessonPanel} data-course={program} aria-labelledby="lesson-pricing">
       <div className={s.lessonFacts}>
         <RevealHeading as="h2" id="lesson-pricing">{course.panelTitle}</RevealHeading>
         <ul>{course.info.map((text,i) => <li key={text}><span><ProgramIcon name={icons[i]} /></span>{text}</li>)}</ul>
       </div>
-      {program === "private" ? <div className={s.feeBox}><h3>Private Lesson Pricing</h3><p>Contact our team for current pricing in USD.</p></div> : <div className={s.feeBox}>
+      {program === "private" ? <div className={s.feeBox}>
+        <h3>Private Lesson Pricing</h3>
+        <p>Contact our team for current pricing</p>
+        <Button href={routes.contact}>Contact us</Button>
+      </div> : <div className={s.feeBox}>
         <table><caption className="sr-only">Registration and platform fees</caption>
           <thead><tr><th>Fees</th><th>Frequency</th><th>Amount</th></tr></thead>
           <tbody><tr><td>Registration fee</td><td>{course.registration}</td><td>R$ 100,00</td></tr>
@@ -42,6 +49,6 @@ export function LessonPage({ program }: { program: keyof typeof courses }) {
         </table>
       </div>}
     </section>
-    <div className={s.inquiry}><ContactForm /></div>
+    {program === "group" && <div className={s.inquiry}><ContactForm /></div>}
   </OnlinePage>;
 }

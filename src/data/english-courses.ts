@@ -20,7 +20,7 @@ export const englishCourses = {
     heroDetails: ["20 lessons/week", "4 Days per Week", "Flexible learning schedule"],
     aboutLead: "Learn English while making the most of your experience.",
     about: { alt: "OHLA school corridor", text: "The Semi-Intensive program offers a balanced approach to English learning, helping students develop speaking, listening, reading, writing, vocabulary, and grammar skills while enjoying more flexibility outside the classroom." },
-    facts: ["20 Lessons per week", "4 Days per Week", "14 Hours per week", "Flexible Learning Schedule"],
+    facts: ["20 Lessons per week", "4 Days per Week", "10 Week per Session", "Flexible Learning Schedule"],
     learningTitle: "How the program works", learningLead: "The perfect balance between learning and exploring.",
     learningText: "Semi-Intensive students develop essential English skills through Core ESL classes and practical learning experiences, with a schedule designed to leave more time for activities outside the classroom.",
     registerTitle: "Ready to start your OHLA experience?", registerText: "Improve your English with 20 lessons every week while enjoying the freedom to discover new places, meet people, and experience life in the United States.",
