@@ -31,7 +31,7 @@ export const englishCourses = {
     heroDetails: ["25 lessons/week", "Monday to Friday", "F-1 Students"],
     aboutLead: "More time to learn. More confidence to communicate.",
     about: { alt: "Reception at an OHLA English school", text: "The Intensive English Program helps students strengthen speaking, listening, reading, writing, vocabulary and grammar through a structured and immersive learning experience." },
-    facts: ["25 Lessons per Week", "5 Days per Week", "10 Weeks per Level", "F-1 Student Visa"],
+    facts: ["25 Lessons per Week", "4 Day per Week", "10 Weeks per Level", "F-1 Student Visa"],
     learningTitle: "How you learn", learningText: "Your schedule combines Core ESL classes, focused on essential English skills, with electives that allow you to strengthen specific areas of the language.",
     registerTitle: "Ready to take your English further?", registerText: "Study, practice and experience English every day with OHLA.",
   },
