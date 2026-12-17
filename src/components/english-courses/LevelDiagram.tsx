@@ -43,10 +43,10 @@ function DiagramContent() {
   </div>;
 }
 
-export function LevelDiagram({ intensive = false }: { intensive?: boolean }) {
+export function LevelDiagram({ title = "English Proficiency Levels" }: { title?: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   return <section className={s.diagram} aria-label="English levels and courses">
-    {!intensive && <h2 className={s.proficiencyHeading}>English Proficiency Levels</h2>}
+    <h2 className={s.proficiencyHeading}>{title}</h2>
     <div className={s.preview}>
       <button type="button" className={s.enlarge} aria-haspopup="dialog" onClick={() => dialog.current?.showModal()}>
         <Image src="/images/english-courses/zoom.svg" width={24} height={24} alt="" />Click the diagram to enlarge.
