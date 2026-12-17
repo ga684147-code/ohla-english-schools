@@ -116,3 +116,10 @@
   .page[data-course="general"] .hero::after { content: none; }
   .page[data-course="general"] .heroInner { transform: translateY(-80px); }
 }
+
+@media (max-width: 800px) {
+  .learning[data-split="false"] ol { grid-template-columns: 1fr; gap: 32px; }
+  .learning[data-split="false"] li { display: flex; align-items: center; gap: 16px; text-align: left; }
+  .learning[data-split="false"] li img { width: 30%; }
+  .learning[data-split="false"] li + li::before { display: block; left: 50%; top: -17px; }
+}

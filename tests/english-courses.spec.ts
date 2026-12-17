@@ -24,7 +24,7 @@ for (const width of [390, 1440]) {
         await main.locator("fieldset label").nth(2).click();
         await expect(table).toContainText("$345");
       } else {
-        await expect(main.locator("ol li")).toHaveCount(course === "semi-intensive" ? 2 : 3);
+        await expect(main.locator("ol li")).toHaveCount(course === "semi-intensive" ? 2 : 4);
       }
       for (const image of await main.locator("img:visible").all()) {
         await image.scrollIntoViewIfNeeded();
