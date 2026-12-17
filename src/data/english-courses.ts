@@ -28,7 +28,7 @@ export const englishCourses = {
   intensive: {
     kind: "schedule", image: "intensive", title: "Intensive English", lessons: 25,
     heroText: "Improve your English faster with 25 lessons per week, combining Core ESL classes, electives and practical learning experiences.",
-    heroDetails: ["25 lessons/week", "Monday to Friday", "F-1 Students"],
+    heroDetails: ["25 lessons/week", "4 Day per Week", "F-1 Students"],
     aboutLead: "More time to learn. More confidence to communicate.",
     about: { alt: "Reception at an OHLA English school", text: "The Intensive English Program helps students strengthen speaking, listening, reading, writing, vocabulary and grammar through a structured and immersive learning experience." },
     facts: ["25 Lessons per Week", "4 Day per Week", "10 Weeks per Level", "F-1 Student Visa"],
